@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publications — Khalequzzaman Likhon</title>
-  <meta name="description" content="Manuscripts by Md Khalequzzaman Sarker Likhon on masked multi-task learning for concrete property prediction, blur sensitivity and generator dependence of fingerprint alteration detectors, and a data audit with revised baselines for earthquake damage-type classification.">
+  <meta name="description" content="Manuscripts by Md Khalequzzaman Sarker Likhon on blur sensitivity and generator dependence of fingerprint alteration detectors, auditing a counterfactual reward for video-language RL, masked multi-task learning for concrete property prediction, a data audit with revised baselines for earthquake damage-type classification, and training-free open-vocabulary segmentation on driving video.">
   <meta name="author" content="Md Khalequzzaman Sarker Likhon">
   <meta name="theme-color" content="#f5f3ee">
   <script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
@@ -65,22 +65,31 @@
       <article class="pub reveal">
         <div class="pub-year">2026</div>
         <div>
-          <h3>Joint Prediction of Ultra-High-Performance Concrete Properties Using a Feature-Tokenizer Transformer with Masked Multi-Task Learning</h3>
-          <p class="pub-authors">R. Tanvir*, <span class="me">M. K. S. Likhon</span>*</p>
-          <p class="pub-venue">Submitted to Applied AI Letters (Wiley), 2026 · Under review</p>
-          <p class="pub-abstract">A feature-tokenizer Transformer predicts several properties of ultra-high-performance concrete at once. Masked multi-task learning lets the model train on samples where only some properties are labeled.</p>
-          <div class="stack"><span>FT-Transformer</span><span>Multi-task learning</span><span>Partial labels</span></div>
+          <h3>Blur Sensitivity and Generator Dependence of Fingerprint Alteration Detectors Trained on SOCOFing</h3>
+          <p class="pub-authors"><span class="me">M. K. S. Likhon</span>, M. M. Sarker, M. A. H. Hridoy</p>
+          <p class="pub-venue">Image and Vision Computing (Elsevier), 2026 · Under review</p>
+          <p class="pub-tldr">Detectors that score 0.996–0.998 macro-F1 on SOCOFing call most genuine prints altered after a one-pixel blur and miss alterations made by a different program, so a high score on this benchmark does not show that a model detects alterations.</p>
         </div>
       </article>
 
       <article class="pub reveal">
         <div class="pub-year">2026</div>
         <div>
-          <h3>Blur Sensitivity and Generator Dependence of Fingerprint Alteration Detectors Trained on SOCOFing</h3>
-          <p class="pub-authors"><span class="me">M. K. S. Likhon</span>, M. M. Sarker</p>
-          <p class="pub-venue">Manuscript prepared for Image and Vision Computing (Elsevier), 2026</p>
-          <p class="pub-abstract">Ten model variants reach 0.996–0.998 macro-F1 on SOCOFing, with no gain from fusing minutiae. Yet a one-pixel Gaussian blur makes eight of nine image models call 93–97% of genuine prints altered, and the same alteration types from an independent generator are mostly missed (macro-F1 0.38–0.42). Blur-augmented training cuts the false alarms from 94% to 3% but does not close the generator gap.</p>
-          <div class="stack"><span>Benchmark evaluation</span><span>Shortcut learning</span><span>Generalization</span><span>SOCOFing</span></div>
+          <h3>Joint Prediction of Ultra-High-Performance Concrete Properties Using a Feature-Tokenizer Transformer with Masked Multi-Task Learning</h3>
+          <p class="pub-authors">R. Tanvir*, <span class="me">M. K. S. Likhon</span>*</p>
+          <p class="pub-venue">Applied AI Letters (Wiley), 2026 · Under review</p>
+          <p class="pub-tldr">One Transformer predicts several properties of ultra-high-performance concrete at once, and masked multi-task learning lets it train on samples where only some properties are labeled.</p>
+        </div>
+      </article>
+
+      <!-- TODO: once the paper is live on arXiv, change the venue line to: arXiv preprint, 2026 · <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">arXiv:XXXX.XXXXX</a> -->
+      <article class="pub reveal">
+        <div class="pub-year">2026</div>
+        <div>
+          <h3>Watching More or Saying Less? Auditing a Counterfactual Reward for Video-Language RL</h3>
+          <p class="pub-authors"><span class="me">M. K. S. Likhon</span>, M. M. Sarker, M. A. H. Hridoy</p>
+          <p class="pub-venue">Preprint, 2026 · Submitted to arXiv</p>
+          <p class="pub-tldr">A counterfactual reward for video-language RL appears to improve grounding, but most of the gain comes from the model writing fewer claims. We recommend matching the amount of output before reading a lower shortcut score as better grounding.</p>
         </div>
       </article>
 
@@ -88,10 +97,19 @@
         <div class="pub-year">2026</div>
         <div>
           <h3>Data Audit and Revised Baselines for Structural Damage-Type Classification on PEER Hub ImageNet</h3>
+          <p class="pub-authors"><span class="me">M. K. S. Likhon</span>, R. Tanvir, M. M. Sarker</p>
+          <p class="pub-venue">To be submitted to Journal of Computing in Civil Engineering (ASCE), 2026</p>
+          <p class="pub-tldr">The damage-type task of PEER Hub ImageNet contains near-duplicate training images with conflicting labels and test images copied in the training set. Under a clean protocol, an ensemble reaches 77.4% test accuracy against 72.4% for the best published result.</p>
+        </div>
+      </article>
+
+      <article class="pub reveal">
+        <div class="pub-year">2026</div>
+        <div>
+          <h3>Static Training-Free Open-Vocabulary Segmenters on Driving Video: Flicker, Hallucination, and a Space-Time Remedy</h3>
           <p class="pub-authors"><span class="me">M. K. S. Likhon</span>, M. M. Sarker</p>
-          <p class="pub-venue">Manuscript in preparation, 2026</p>
-          <p class="pub-abstract">An audit of the damage-type task of PEER Hub ImageNet finds 91 near-duplicate pairs in the training set, 30 with conflicting labels, and 23 test images with a near-copy in the training set. Under duplicate-aware cross-validation with no tuning on the test set, an ensemble of current image models reaches 77.4% test accuracy, against 72.4% for the best published result on the official split.</p>
-          <div class="stack"><span>Data audit</span><span>Near-duplicates</span><span>Label noise</span><span>PEER Hub ImageNet</span></div>
+          <p class="pub-venue">To be submitted to Transactions on Machine Learning Research (TMLR), 2026</p>
+          <p class="pub-tldr">Run frame by frame on driving video, training-free open-vocabulary segmenters flicker and hallucinate rare classes. TRACE, a training-free space-time wrapper, adds 6.8–12.3 mIoU over per-frame inference on KITTI-STEP and CamVid.</p>
         </div>
       </article>
     </section>
@@ -105,7 +123,6 @@
           <h3>Design of an Arrhythmia Classification Algorithm Using 2-D Convolutional Neural Networks</h3>
           <p class="pub-authors">M. H. Abir*, I. Nessa*, N. Sakib*, <span class="me">M. K. S. Likhon</span>*</p>
           <p class="pub-venue">B.Sc. thesis, Ahsanullah University of Science and Technology</p>
-          <div class="stack"><span>CNN</span><span>ECG</span><span>Arrhythmia</span></div>
         </div>
       </article>
     </section>

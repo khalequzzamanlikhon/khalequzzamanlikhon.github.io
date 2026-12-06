@@ -244,9 +244,9 @@ const entities = [
   {
     id: 'fingerprint', kind: 'paper', name: 'the fingerprint paper',
     aliases: ['fingerprint', 'socofing', 'blur', 'generator', 'obliteration', 'alteration', 'image and vision computing', 'ivc'],
-    summary: `That's "Blur Sensitivity and Generator Dependence of Fingerprint Alteration Detectors Trained on SOCOFing," written with M. M. Sarker. Detectors reach 0.996–0.998 macro-F1 on SOCOFing, but they react to the smoothness left by the SOCOFing tool, not to ridge damage.`,
+    summary: `That's "Blur Sensitivity and Generator Dependence of Fingerprint Alteration Detectors Trained on SOCOFing," written with M. M. Sarker and M. A. H. Hridoy. Detectors reach 0.996–0.998 macro-F1 on SOCOFing, but they react to the smoothness left by the SOCOFing tool, not to ridge damage.`,
     detail: `A one-pixel blur makes eight of nine image models call 93–97% of genuine prints altered, and the same alterations from an independent generator are mostly missed. Blur-augmented training fixes the false alarms but not the generator gap. I'd also done fingerprint forgery detection on SOCOFing as an earlier vision project.`,
-    status: `It's a manuscript in preparation (2026), being prepared for Image and Vision Computing (Elsevier).`,
+    status: `It was submitted to Image and Vision Computing (Elsevier) in 2026 and is currently under review.`,
     tech: ['blur and perturbation tests', 'a second alteration generator', 'the synthetic SOCOFing benchmark']
   },
   {
@@ -259,10 +259,26 @@ const entities = [
   {
     id: 'geometry', kind: 'paper', name: 'the earthquake damage paper',
     aliases: ['earthquake', 'damage', 'peer hub', 'phi-net', 'data audit', 'duplicate', 'jcce', 'asce'],
-    summary: `That's "Data Audit and Revised Baselines for Structural Damage-Type Classification on PEER Hub ImageNet," written with M. M. Sarker. The audit found 91 near-duplicate training pairs, 30 with conflicting labels, and 23 test images with a near-copy in the training set.`,
+    summary: `That's "Data Audit and Revised Baselines for Structural Damage-Type Classification on PEER Hub ImageNet," written with R. Tanvir and M. M. Sarker. The audit found 91 near-duplicate training pairs, 30 with conflicting labels, and 23 test images with a near-copy in the training set.`,
     detail: `Under duplicate-aware cross-validation with no tuning on the test set, an ensemble of current image models reaches 77.4% test accuracy, against 72.4% for the best published result on the official split.`,
-    status: `It's a manuscript in preparation (2026).`,
+    status: `The manuscript is complete (2026) and will be submitted to the Journal of Computing in Civil Engineering (ASCE).`,
     tech: ['perceptual-hash duplicate search', 'duplicate-aware cross-validation', 'model ensembling']
+  },
+  {
+    id: 'rlreward', kind: 'paper', name: 'the video-language RL paper',
+    aliases: ['watching more', 'saying less', 'counterfactual', 'reward', 'reinforcement learning', 'video-language rl', 'charades', 'arxiv'],
+    summary: `That's "Watching More or Saying Less? Auditing a Counterfactual Reward for Video-Language RL," written with M. M. Sarker and M. A. H. Hridoy. A video-language model trained with RL can raise its reward without using the video, so we tested a reward that subtracts what the same claims would score at random times, on another clip, or with the players swapped.`,
+    detail: `I trained Qwen2.5-VL-3B on synthetic Overcooked games and tested it on human games over five seeds. At first the reward seemed to work: the swapped-player score fell by 0.038. But the model also wrote about one claim fewer per clip, and once both models were cut to the same number of claims, 47–72% of the fall disappeared. On Charades-STA the analogous reward showed no benefit over plain IoU. The lesson: match the amount of output before reading a lower shortcut score as better grounding.`,
+    status: `It was submitted to arXiv in 2026.`,
+    tech: ['Qwen2.5-VL-3B', 'reinforcement learning with verifiable rewards', 'counterfactual rescoring', 'length-matched evaluation']
+  },
+  {
+    id: 'trace', kind: 'paper', name: 'TRACE',
+    aliases: ['trace', 'open-vocabulary', 'open vocabulary', 'ovss', 'driving video', 'kitti', 'sam 2', 'sam2', 'tmlr', 'flicker'],
+    summary: `TRACE is from "Static Training-Free Open-Vocabulary Segmenters on Driving Video: Flicker, Hallucination, and a Space-Time Remedy," written with M. M. Sarker. Run frame by frame on video, training-free open-vocabulary segmenters flicker and hallucinate rare classes, such as wall on buildings or truck on cars.`,
+    detail: `TRACE is a training-free wrapper: it pools evidence inside SAM 2 space-time tracks, classifies each track from CLIP embeddings after removing a video-level class bias, and falls back to flow-aligned smoothing elsewhere. It improves mIoU over per-frame inference by 6.8, 12.3 and 7.4 points on KITTI-STEP val, CamVid val and CamVid test, and the gain holds for four different per-frame models.`,
+    status: `The manuscript is complete (2026) and will be submitted to Transactions on Machine Learning Research (TMLR).`,
+    tech: ['SAM 2 space-time tracks', 'CLIP', 'flow-aligned smoothing', 'training-free open-vocabulary segmenters']
   },
   {
     id: 'thesis', kind: 'paper', name: 'my thesis',
@@ -337,9 +353,9 @@ const topics = [
 
   { id: 'papers',
     keys: ['paper', 'papers', 'publication', 'publications', 'manuscript', 'manuscripts', 'publish', 'journal', 'negative result', 'preprint', 'article'],
-    reply: `I have three manuscripts. One is under review at Applied AI Letters (Wiley): a Feature-Tokenizer Transformer that predicts several concrete properties jointly. The other two are in preparation, one on fingerprint alteration detectors and one on post-earthquake damage classification.`,
-    more: `The two in preparation both check what benchmark scores really mean. Fingerprint detectors that hit 0.998 macro-F1 fail under a one-pixel blur, and the earthquake damage benchmark turns out to contain near-duplicates with conflicting labels. Ask me about any of them by name!`,
-    next: ['The concrete paper?', 'The fingerprint paper?', 'The earthquake paper?'] },
+    reply: `I have five manuscripts, four as first author. Two are under review: the fingerprint paper at Image and Vision Computing (Elsevier), and the concrete paper at Applied AI Letters (Wiley), where I'm co-first author. A paper on rewards for video-language RL has been submitted to arXiv. Two more are complete and about to be submitted: a data audit of an earthquake damage benchmark (JCCE) and TRACE, training-free segmentation on driving video (TMLR).`,
+    more: `Most of them check what a score really means. Fingerprint detectors that hit 0.998 macro-F1 fail under a one-pixel blur, the earthquake damage benchmark hides near-duplicates with conflicting labels, and a reward that seemed to improve video grounding mostly made the model say less. Ask me about any of them by name!`,
+    next: ['The fingerprint paper?', 'The RL reward paper?', 'TRACE?', 'The earthquake paper?'] },
 
   { id: 'accelx',
     keys: ['accelx', 'job', 'work', 'company', 'experience', 'industry', 'employer', 'current role', 'day job', 'weapon', 'violence', 'fall detection', 'surveillance', 'safety'],
@@ -416,7 +432,7 @@ const topics = [
 
   { id: 'news',
     keys: ['news', 'latest', 'recent', 'update', 'updates', 'lately', 'currently'],
-    reply: `Most recently, my paper on predicting ultra-high-performance concrete properties went to Applied AI Letters, and it's under review. I'm also writing two more manuscripts.`,
+    reply: `Most recently, I submitted my fingerprint paper to Image and Vision Computing and a paper on rewards for video-language RL to arXiv. My concrete paper is under review at Applied AI Letters, and two more manuscripts are complete and about to be submitted.`,
     next: ['Tell me about your papers', 'What do you research?'] },
 
   { id: 'contact',

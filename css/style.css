@@ -452,6 +452,7 @@ a.card:hover { text-decoration: none; color: inherit; border-color: var(--border
 .pub-authors .me { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .pub-venue { font-size: 14px; color: var(--muted); font-style: italic; margin-bottom: 10px; }
 .pub-abstract { font-size: 15px; color: var(--text-2); margin-bottom: 10px; }
+.pub-tldr { font-size: 15px; color: var(--text-2); margin-bottom: 10px; }
 .note { font-size: 13.5px; color: var(--muted); margin-top: 24px; }
 
 /* ===== WRITING ===== */
