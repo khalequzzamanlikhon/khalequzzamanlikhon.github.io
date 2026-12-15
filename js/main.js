@@ -354,9 +354,9 @@ const topics = [
 
   { id: 'papers',
     keys: ['paper', 'papers', 'publication', 'publications', 'manuscript', 'manuscripts', 'publish', 'journal', 'negative result', 'preprint', 'article'],
-    reply: `I have five manuscripts, four as first author. Two are under review: the fingerprint paper at Image and Vision Computing (Elsevier), and the concrete paper at Applied AI Letters (Wiley), where I'm co-first author. A paper on rewards for video-language RL is on arXiv (arXiv:2612.19131). Two more are complete and about to be submitted: a data audit of an earthquake damage benchmark (JCCE) and TRACE, training-free segmentation on driving video (TMLR).`,
+    reply: `I have five manuscripts, four as first author. The newest, on rewards for video-language RL, is on arXiv (arXiv:2612.19131). Two are under review: the fingerprint paper at Image and Vision Computing (Elsevier), and the concrete paper at Applied AI Letters (Wiley), where I'm co-first author. Two more are complete and about to be submitted: a data audit of an earthquake damage benchmark (JCCE) and TRACE, training-free segmentation on driving video (TMLR).`,
     more: `Most of them check what a score really means. Fingerprint detectors that hit 0.998 macro-F1 fail under a one-pixel blur, the earthquake damage benchmark hides near-duplicates with conflicting labels, and a reward that seemed to improve video grounding mostly made the model say less. Ask me about any of them by name!`,
-    next: ['The fingerprint paper?', 'The RL reward paper?', 'TRACE?', 'The earthquake paper?'] },
+    next: ['The RL reward paper?', 'The fingerprint paper?', 'TRACE?', 'The earthquake paper?'] },
 
   { id: 'accelx',
     keys: ['accelx', 'job', 'work', 'company', 'experience', 'industry', 'employer', 'current role', 'day job', 'weapon', 'violence', 'fall detection', 'surveillance', 'safety'],
