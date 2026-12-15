@@ -269,7 +269,8 @@ const entities = [
     aliases: ['watching more', 'saying less', 'counterfactual', 'reward', 'reinforcement learning', 'video-language rl', 'charades', 'arxiv'],
     summary: `That's "Watching More or Saying Less? Auditing a Counterfactual Reward for Video-Language RL," written with M. M. Sarker and M. A. H. Hridoy. A video-language model trained with RL can raise its reward without using the video, so we tested a reward that subtracts what the same claims would score at random times, on another clip, or with the players swapped.`,
     detail: `I trained Qwen2.5-VL-3B on synthetic Overcooked games and tested it on human games over five seeds. At first the reward seemed to work: the swapped-player score fell by 0.038. But the model also wrote about one claim fewer per clip, and once both models were cut to the same number of claims, 47–72% of the fall disappeared. On Charades-STA the analogous reward showed no benefit over plain IoU. The lesson: match the amount of output before reading a lower shortcut score as better grounding.`,
-    status: `It was submitted to arXiv in 2026.`,
+    status: `It's on arXiv as arXiv:2612.19131 (2026).`,
+    link: 'https://arxiv.org/abs/2612.19131',
     tech: ['Qwen2.5-VL-3B', 'reinforcement learning with verifiable rewards', 'counterfactual rescoring', 'length-matched evaluation']
   },
   {
@@ -353,7 +354,7 @@ const topics = [
 
   { id: 'papers',
     keys: ['paper', 'papers', 'publication', 'publications', 'manuscript', 'manuscripts', 'publish', 'journal', 'negative result', 'preprint', 'article'],
-    reply: `I have five manuscripts, four as first author. Two are under review: the fingerprint paper at Image and Vision Computing (Elsevier), and the concrete paper at Applied AI Letters (Wiley), where I'm co-first author. A paper on rewards for video-language RL has been submitted to arXiv. Two more are complete and about to be submitted: a data audit of an earthquake damage benchmark (JCCE) and TRACE, training-free segmentation on driving video (TMLR).`,
+    reply: `I have five manuscripts, four as first author. Two are under review: the fingerprint paper at Image and Vision Computing (Elsevier), and the concrete paper at Applied AI Letters (Wiley), where I'm co-first author. A paper on rewards for video-language RL is on arXiv (arXiv:2612.19131). Two more are complete and about to be submitted: a data audit of an earthquake damage benchmark (JCCE) and TRACE, training-free segmentation on driving video (TMLR).`,
     more: `Most of them check what a score really means. Fingerprint detectors that hit 0.998 macro-F1 fail under a one-pixel blur, the earthquake damage benchmark hides near-duplicates with conflicting labels, and a reward that seemed to improve video grounding mostly made the model say less. Ask me about any of them by name!`,
     next: ['The fingerprint paper?', 'The RL reward paper?', 'TRACE?', 'The earthquake paper?'] },
 
@@ -432,7 +433,7 @@ const topics = [
 
   { id: 'news',
     keys: ['news', 'latest', 'recent', 'update', 'updates', 'lately', 'currently'],
-    reply: `Most recently, I submitted my fingerprint paper to Image and Vision Computing and a paper on rewards for video-language RL to arXiv. My concrete paper is under review at Applied AI Letters, and two more manuscripts are complete and about to be submitted.`,
+    reply: `Most recently, I submitted my fingerprint paper to Image and Vision Computing and posted a paper on rewards for video-language RL on arXiv. My concrete paper is under review at Applied AI Letters, and two more manuscripts are complete and about to be submitted.`,
     next: ['Tell me about your papers', 'What do you research?'] },
 
   { id: 'contact',
@@ -563,7 +564,7 @@ function createAgent() {
     switch (attr) {
       case 'link':
         return e.link
-          ? { text: `Here's the code for ${e.name}: ${e.link}`, next: next.filter(n => n !== 'Link?') }
+          ? { text: e.kind === 'paper' ? `Here's ${e.name} on arXiv: ${e.link}` : `Here's the code for ${e.name}: ${e.link}`, next: next.filter(n => n !== 'Link?') }
           : { text: e.kind === 'paper'
                 ? `${e.name} isn't public yet. ${e.status || ''} Happy to share more over email: ${EMAIL}.`
                 : `${e.name} doesn't have a public repo, but I'm happy to talk about it. Email me at ${EMAIL}.`, next };
@@ -580,7 +581,7 @@ function createAgent() {
         let text = e.summary;
         if (e.kind === 'paper' && e.status) text += ' ' + e.status;
         if (e.link) {
-          text += ' Want the GitHub link?';
+          text += e.kind === 'paper' ? ' Want the arXiv link?' : ' Want the GitHub link?';
           state.pending = () => answerEntity(e, 'link');
         }
         return { text, next };
