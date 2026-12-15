@@ -276,7 +276,7 @@ const entities = [
     id: 'trace', kind: 'paper', name: 'TRACE',
     aliases: ['trace', 'open-vocabulary', 'open vocabulary', 'ovss', 'driving video', 'kitti', 'sam 2', 'sam2', 'tmlr', 'flicker'],
     summary: `TRACE is from "Static Training-Free Open-Vocabulary Segmenters on Driving Video: Flicker, Hallucination, and a Space-Time Remedy," written with M. M. Sarker. Run frame by frame on video, training-free open-vocabulary segmenters flicker and hallucinate rare classes, such as wall on buildings or truck on cars.`,
-    detail: `TRACE is a training-free wrapper: it pools evidence inside SAM 2 space-time tracks, classifies each track from CLIP embeddings after removing a video-level class bias, and falls back to flow-aligned smoothing elsewhere. It improves mIoU over per-frame inference by 6.8, 12.3 and 7.4 points on KITTI-STEP val, CamVid val and CamVid test, and the gain holds for four different per-frame models.`,
+    detail: `TRACE is a training-free wrapper: it pools evidence inside SAM 2 space-time tracks, classifies each track from CLIP embeddings after removing a video-level class bias, and falls back to flow-aligned smoothing elsewhere. It improves mIoU over per-frame inference by 6.8, 12.3 and 7.4 points on KITTI-STEP val, CamVid val and CamVid test, and the gain holds for four different per-frame models. It is also more accurate than DEVA, which propagates the same per-frame predictions with a learned video network.`,
     status: `The manuscript is complete (2026) and will be submitted to Transactions on Machine Learning Research (TMLR).`,
     tech: ['SAM 2 space-time tracks', 'CLIP', 'flow-aligned smoothing', 'training-free open-vocabulary segmenters']
   },
